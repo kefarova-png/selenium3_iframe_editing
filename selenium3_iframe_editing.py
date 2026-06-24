@@ -11,7 +11,7 @@ from selenium.common.exceptions import NoSuchElementException, NoSuchFrameExcept
 class DummyElement:
     def send_keys(self, keys):
         pass  # ничего не делаем
-    def text(self):
+    def text():
         return ''  # возвращаем пустую строку
 
 
@@ -67,7 +67,7 @@ time.sleep(8)
 
 #  Выделим текст и нажмём иконки B, I, U (bold, italic, underline)
 input_pole.send_keys(Keys.CONTROL + 'a')
-try:
+try:  #  Специально сделано отдельными строками для корректной работы expept
     bold = driver.find_element(By.XPATH, "//button[@title='Bold']")
     bold.click()
     italic = driver.find_element(By.XPATH, "//button[@title='Italic']")
